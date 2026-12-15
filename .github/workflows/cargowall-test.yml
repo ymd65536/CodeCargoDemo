@@ -4,11 +4,15 @@ name: CargoWall Test
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: code-cargo/cargowall-action@v1
+      - uses: code-cargo/cargowall-action@6394eff6547b786645e8ebea1ab9123efa7b589e # v1.3.12
         with:
           offline: true
           default-action: deny

@@ -11,6 +11,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
     steps:
       - uses: code-cargo/cargowall-action@6394eff6547b786645e8ebea1ab9123efa7b589e # v1.3.12
         with:

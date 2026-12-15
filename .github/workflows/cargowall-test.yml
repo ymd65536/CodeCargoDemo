@@ -22,4 +22,14 @@ jobs:
       - name: Test network access
         run: |
           curl -I --max-time 5 https://github.com
-          curl -I --max-time 5 https://example.com
+          if curl -I --max-time 5 https://example.com; then
+            echo "::error::example.com was unexpectedly reachable"
+            exit 1
+          else
+            status=$?
+            if [ "$status" -ne 6 ]; then
+              echo "::error::Expected DNS blocking, but curl exited with $status"
+              exit "$status"
+            fi
+          fi
+          echo "example.com DNS lookup was blocked as expected"

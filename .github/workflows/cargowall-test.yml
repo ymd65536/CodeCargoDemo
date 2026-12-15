@@ -1,0 +1,21 @@
+
+name: CargoWall Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: code-cargo/cargowall-action@v1
+        with:
+          offline: true
+          default-action: deny
+          allowed-hosts: |
+            github.com
+
+      - name: Test network access
+        run: |
+          curl -I --max-time 5 https://github.com
+          curl -I --max-time 5 https://example.com
